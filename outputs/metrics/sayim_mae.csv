@@ -1,0 +1,9 @@
+﻿sinif,Uçtan uca (Hough + CNN),Etiket konumlarıyla (yalnız CNN),"Uçtan uca, yalnız 11 rapor görüntüsü",Ortalama gerçek sayı
+capped,88.5,14.1,101.0,549.1
+eggs,36.6,34.2,42.2,229.9
+larves,68.1,64.5,58.6,348.3
+honey,129.0,106.4,129.7,226.4
+nectar,25.0,28.2,16.9,201.9
+pollen,20.6,15.8,17.3,158.9
+other,138.8,129.6,146.3,1326.5
+toplam,224.2,0.0,231.3,3041.0
