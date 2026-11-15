@@ -1,0 +1,16 @@
+# Ham görüntüler: büyük (~7 GB), INDIR.bat / indir.ps1 ile indirilir
+train_images/
+test_images/
+test_images.zip
+basarisiz.txt
+
+# Python sanal ortamı ve önbellek
+.venv/
+__pycache__/
+*.pyc
+
+# Yeniden üretilebilen büyük ara çıktılar
+# kesitler (~900 MB): python src/kesit_cikar.py
+outputs/patches/
+# öznitelik önbelleği: python src/klasik_siniflandirici.py
+outputs/features/
