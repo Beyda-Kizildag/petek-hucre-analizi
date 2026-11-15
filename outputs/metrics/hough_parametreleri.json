@@ -1,0 +1,8 @@
+{
+  "clahe": 4.0,
+  "bulaniklik": 3,
+  "canny": 120,
+  "esik": 16,
+  "min_mesafe": 0.75,
+  "komsu_filtresi": true
+}
