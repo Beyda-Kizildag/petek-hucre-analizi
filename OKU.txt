@@ -1,0 +1,9 @@
+DeepBee veri seti - yalnizca etiketli goruntuler
+
+INDIR.bat dosyasina cift tikla. 1.202 egitim goruntusu (yaklasik 15 GB) train_images klasorune, 13 test goruntusu test_images klasorune iner.
+Yarida kesilirse tekrar calistir; inenleri atlar, kaldigi yerden devam eder.
+
+labels_train.csv : egitim etiketleri (id, x, y, sinif, goruntu adi)
+labels_test.csv  : test etiketleri (id, x, y, yaricap, sinif, goruntu adi)
+
+Kaynak: Alves vd. (2020), Computers and Electronics in Agriculture 170, 105244. https://github.com/AvsThiago/DeepBee-source
