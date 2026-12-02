@@ -55,6 +55,10 @@ DeepBee veri seti (Alves vd., 2020). Görüntüler repoda yoktur (~7 GB): `INDIR
 | `labels_test.csv` | id, x, y, yarıçap, sınıf no, sınıf adı, görüntü adı; görüntüdeki tüm hücreler etiketli |
 | `labeled_urls.csv` | kullanılan 600 eğitim görüntüsü ve indirme adresleri |
 
+Etiket dosyaları [DeepBee-source](https://github.com/AvsThiago/DeepBee-source) reposundan olduğu gibi
+alınmıştır; görüntü adresleri de aynı kaynaktandır. Bu dosyalar DeepBee'nin MIT lisansıyla dağıtılır:
+[LICENSE-DeepBee](LICENSE-DeepBee).
+
 ## Çalıştırma
 
 Proje kökünden, sırayla:
