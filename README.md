@@ -102,3 +102,9 @@ outputs/
 
 Alves vd. (2020), *Automatic detection and classification of honey bee comb cells using deep learning*,
 Computers and Electronics in Agriculture 170, 105244. https://github.com/AvsThiago/DeepBee-source
+
+## Lisans
+
+Kod ve `outputs/` altındaki çıktılar [MIT lisansıyla](LICENSE) dağıtılır. Etiket dosyaları ve görüntü
+adresleri DeepBee-source'a aittir ve kendi MIT lisansıyla gelir ([LICENSE-DeepBee](LICENSE-DeepBee)).
+Görüntüler repoda yoktur; DeepBee'nin verdiği adreslerden indirilir.
