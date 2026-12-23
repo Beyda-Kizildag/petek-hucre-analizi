@@ -4,7 +4,8 @@ Arı peteği fotoğraflarındaki hücreleri klasik görüntü işlemeyle bulan, 
 atayan ve petek için yavru / bal / polen oranlarını hesaplayan sistem. Sınıflandırmada iki yöntem
 karşılaştırılır: **klasik** (renk + doku öznitelikleri + SVM) ve **CNN** (MobileNetV2, transfer öğrenme).
 
-*Sayısal Görüntü İşleme dersi projesi.* Ayrıntılı rapor: **[outputs/SONUCLAR.md](outputs/SONUCLAR.md)**
+*Sayısal Görüntü İşleme dersi projesi.* Makale biçiminde rapor (PDF): **[outputs/petek_rapor.pdf](outputs/petek_rapor.pdf)** ·
+Ayrıntılı sonuçlar: **[outputs/SONUCLAR.md](outputs/SONUCLAR.md)**
 
 ![Uçtan uca analiz örneği](outputs/figures/analiz/DSC_0837.png)
 
@@ -88,6 +89,7 @@ Tek bir petek fotoğrafını analiz etmek için (eğitilmiş modeller `outputs/m
 ```
 src/                  kod: her aşama ayrı betik, ortak.py ortak ayarlar (yollar, sınıflar, renkler)
 outputs/
+  petek_rapor.pdf     makale biçiminde proje raporu
   SONUCLAR.md         ayrıntılı sonuç raporu
   ayrim.csv           görüntü bazında eğitim/doğrulama ayrımı
   figures/            grafikler; tespit/ ve analiz/ altında görüntü başına görseller
