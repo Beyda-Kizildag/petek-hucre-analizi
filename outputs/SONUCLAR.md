@@ -150,10 +150,12 @@ parametreler 2 görüntüye aşırı uymamış.
 **Bulgular**
 - **Açık hücreler** (yumurta, larva, nektar, polen): koyu hücre içi ile açık renkli duvar arasında
   güçlü bir dairesel kenar var → recall ~%98.
-- **Kapalı bal** (honey, recall %45): mum kapak düz ve açık renkli, dairesel kenar zayıf. Hough çoğu
-  zaman bir çember buluyor ama merkezi 16 px'ten fazla kayık. Bu yüzden kapalı bal oranı %51 olan
-  DSC_3153'te F1 0,767; gevşek ölçütte (eşik = gerçek yarıçap ~33 px) 0,876'ya çıkıyor. 11 görüntünün
-  toplamında gevşek ölçütle F1 0,896 → 0,935.
+- **Kapalı bal** (honey, recall %45): mum kapak düz ve açık renkli, dairesel kenar zayıf. Kaçırılan
+  1.299 hücrenin 938'inde (%72) gerçek yarıçap (~33 px) içinde hiç çember yok; 361'inde (%28) çember
+  var ama merkezi etiketteki yarıçaptan (~16 px) fazla kaymış. Kapalı bal oranı %51 olan DSC_3153'te
+  F1 0,767.
+- **Ölçütün etkisi**: eşleşme eşiği gerçek yarıçapa (~33 px) gevşetilirse F1 DSC_3153'te 0,767 → 0,876,
+  11 görüntünün toplamında 0,896 → 0,935.
 - **DSC_0828** (en kötü, F1 0,669): hücrelerin tamamı "other" etiketli; açık renkli ve düşük kontrastlı
   boş hücreler.
 - **Yanlış tespitler**: tam çerçeveli BEE_HOPE görüntülerinde tahta ve talaş üzerinde kümeleniyor.
@@ -335,10 +337,15 @@ uçtan uca (Hough + CNN) ve etiket konumlarıyla (yalnız CNN; tespit hatası yo
 
 **Yorum**
 - **Hata nereden geliyor?** İki senaryoyu karşılaştırınca ayrılıyor. Capped'de hata büyük ölçüde
-  tespitten geliyor (88,5 → 14,1; kapalı yavruların %16'sı bulunamıyor). Eggs, larves, honey ve
+  tespitten geliyor (88,5 → 14,1; kapalı yavruların %16'sı bulunamıyor). Eggs, larves ve
   other'da iki senaryonun hatası yakın; hata çoğunlukla sınıflandırmadan.
-- **Bal hatasının ana kaynağı tek görüntü:** DSC_0828'de gerçek bal 0, ama CNN 316 (uçtan uca) /
-  687 (etiket konumları) hücreyi honey sanıyor. Bal oranı grafiğindeki aykırı nokta budur.
+- **Honey'de iki ters hata var**, bu yüzden iki senaryonun MAE'si yakın görünse de nedenleri farklı:
+  - *Eksik sayım (tespitten):* ballı üç BEE_HOPE peteğinde uçtan uca sistem honey'i görüntü başına
+    189–219 hücre eksik sayıyor. Etiket konumlarında bu görüntülerde hata yalnızca 16–46 hücre.
+  - *Fazla sayım (sınıflandırmadan):* balı az olan ya da hiç olmayan DSC_08xx görüntülerinin 9'unda CNN bazı
+    "other" hücrelerini honey sanıyor. En kötüsü DSC_0828: gerçek bal 0, ama 316 (uçtan uca) / 687
+    (etiket konumları) hücre honey çıkıyor. Bal oranı grafiğindeki aykırı nokta budur; bal oranı
+    hatasının uçtan uca %26'sı, etiket konumlarında %46'sı bu görüntüden geliyor.
 - **Yavru oranı** kuluçka peteklerinde 4–10 puan düşük tahmin ediliyor (ör. DSC_0818 %60,3 → %52,2),
   çünkü testte yumurta ve larvaların bir kısmı "other" sanılıyor.
 - **Polen oranı** çok isabetli (0,7 puan): polen hücreleri hem kolay bulunuyor (recall %98) hem kolay
